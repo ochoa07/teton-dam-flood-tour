@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flood History Tour</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="stops.js" defer></script>
+  <script src="tour.js" defer></script>
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <div class="wrap header">
+      <a class="brand" href="index.html">Flood History Tour</a>
+      <nav aria-label="Main navigation">
+        <a href="stops.html">All stops</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap page" id="main">
+    <section class="home-intro">
+      <p class="label" id="tour-location"></p>
+      <h1>Discover the 1976 Rexburg Flood</h1>
+      <p>A self-guided journey through local flood history, one stop at a time.</p>
+      <figure class="hero-figure">
+        <div class="photo hero-photo" id="hero-placeholder">Tour image</div>
+        <img id="hero-image" hidden alt="">
+        <figcaption id="hero-credit" hidden></figcaption>
+      </figure>
+      <a class="button wide" data-play-all href="stop.html?id=1&amp;play=all">Play all <span aria-hidden="true">→</span></a>
+      <a class="select-stop" href="stops.html">Select a stop <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="about" id="about">
+      <h2>About the tour</h2>
+      <p id="tour-about"></p>
+    </section>
+  </main>
+  <footer class="site-bar">
+    <nav class="wrap footer" aria-label="Footer">
+      <a href="index.html#about">About the tour</a>
+      <a href="collaborators.html">Collaborators</a>
+    </nav>
+  </footer>
+</body>
+</html>

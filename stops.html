@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All historical sites · Flood History Tour</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="stops.js" defer></script>
+  <script src="tour.js" defer></script>
+</head>
+<body data-view="list">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <div class="wrap header">
+      <a class="brand" href="index.html">Flood History Tour</a>
+      <nav aria-label="Main navigation">
+        <a href="stops.html" aria-current="page">All stops</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap page" id="main">
+    <h1>All historical sites</h1>
+    <p class="location" id="stop-count"></p>
+    <p>Choose a location, or play all to follow the tour from the beginning.</p>
+    <a class="button wide" data-play-all href="stop.html?id=1&amp;play=all">Play all <span aria-hidden="true">→</span></a>
+    <ol class="stops" id="stop-list"></ol>
+    <noscript><p>Enable JavaScript to browse the tour stops.</p></noscript>
+  </main>
+  <footer class="site-bar">
+    <nav class="wrap footer" aria-label="Footer">
+      <a href="index.html#about">About the tour</a>
+      <a href="collaborators.html">Collaborators</a>
+    </nav>
+  </footer>
+</body>
+</html>
