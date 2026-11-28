@@ -46,6 +46,12 @@ body {
 
 .header { justify-content: space-between; }
 .header nav { flex-shrink: 0; }
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  min-width: 0;
+}
 .brand { font: 400 clamp(1rem, 4.2vw, 1.1875rem)/1.2 var(--heading); }
 .header nav, .footer { font-size: .875rem; font-weight: 500; }
 .footer { justify-content: center; }
@@ -222,3 +228,11 @@ summary::-webkit-details-marker { display: none; }
   color: var(--navy);
 }
 .skip-link:focus { transform: none; }
+
+.logo-link { flex-shrink: 0; text-decoration: none; }
+.site-bar a.logo-link:hover { text-decoration: none; }
+#logo {
+  display: block;
+  width: 80px;
+  height: auto;
+}
