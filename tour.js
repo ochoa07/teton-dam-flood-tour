@@ -31,6 +31,16 @@ function renderCollaborators() {
       role.textContent = collaborator.role;
       item.append(role);
     }
+    if (collaborator.phone) {
+      const phone = document.createElement("p");
+      phone.textContent = collaborator.phone;
+      item.append(phone);
+    }
+    if (collaborator.email) {
+      const email = document.createElement("p");
+      email.textContent = collaborator.email;
+      item.append(email);
+    }
     get("collaborator-list").append(item);
   }
 }
@@ -80,8 +90,10 @@ function initStopPage() {
   const audioButton = get("audio-button");
   const audioStatus = get("audio-status");
   const nextLink = get("stop-link");
+  const prevLink = get("prev-link");
   let currentStop;
   let nextStop;
+  let previousStop;
   let playAll;
 
   function updateAudioButton() {
@@ -115,6 +127,7 @@ function initStopPage() {
     const id = params.get("id");
     const index = id === null ? 0 : stops.findIndex((stop) => stop.id === id);
     currentStop = stops[index];
+    previousStop = currentStop && index > 0 ? stops[index - 1] : undefined;
     nextStop = currentStop ? stops[index + 1] : undefined;
     playAll = params.get("play") === "all";
 
@@ -134,6 +147,8 @@ function initStopPage() {
     document.title = `${title.textContent} · Flood History Tour`;
     nextLink.href = nextStop ? stopUrl(nextStop, playAll) : "stops.html";
     get("stop-link-text").textContent = nextStop ? "Next stop" : "All stops";
+    prevLink.hidden = !previousStop;
+    if (previousStop) prevLink.href = stopUrl(previousStop, playAll);
 
     if (currentStop) {
       get("stop-number").textContent = `Stop ${index + 1}`;
@@ -154,8 +169,8 @@ function initStopPage() {
     }
   }
 
-  function advance() {
-    const url = stopUrl(nextStop, true);
+  function followTour(stop) {
+    const url = stopUrl(stop, true);
     try {
       history.pushState(null, "", url);
     } catch {
@@ -163,6 +178,11 @@ function initStopPage() {
       return;
     }
     renderStop({ autoplay: true, focus: true });
+  }
+
+  function isPlainClick(event) {
+    return !event.defaultPrevented && event.button === 0 &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
   }
 
   audioButton.addEventListener("click", () => {
@@ -173,14 +193,18 @@ function initStopPage() {
   audio.addEventListener("pause", updateAudioButton);
   audio.addEventListener("ended", () => {
     updateAudioButton();
-    if (playAll && nextStop) advance();
+    if (playAll && nextStop) followTour(nextStop);
     else if (playAll) audioStatus.textContent = "You’ve reached the end of the tour.";
   });
   nextLink.addEventListener("click", (event) => {
-    if (!playAll || !nextStop || event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!playAll || !nextStop || !isPlainClick(event)) return;
     event.preventDefault();
-    advance();
+    followTour(nextStop);
+  });
+  prevLink.addEventListener("click", (event) => {
+    if (!playAll || !previousStop || !isPlainClick(event)) return;
+    event.preventDefault();
+    followTour(previousStop);
   });
   window.addEventListener("popstate", () => renderStop({ focus: true }));
   renderStop({ autoplay: true });
