@@ -32,7 +32,12 @@ body {
   margin-inline: auto;
 }
 
-.site-bar { background: var(--navy); color: #fff; }
+.site-bar { 
+  background: var(--navy); 
+  color: #fff; 
+  position: sticky;
+  top: 0;
+}
 .site-bar a { color: inherit; text-decoration: none; }
 .site-bar a:hover { text-decoration: underline; }
 .site-bar a { display: inline-flex; align-items: center; min-height: 44px; }
