@@ -225,6 +225,7 @@ summary {
 }
 summary::-webkit-details-marker { display: none; }
 
+.contacts { margin-top: 2.25rem; }
 .collaborators li { padding: 1rem; border: 1px solid var(--border); border-radius: 10px; }
 .collaborators p { margin-top: .125rem; color: var(--slate); }
 

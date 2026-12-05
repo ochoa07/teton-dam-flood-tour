@@ -19,29 +19,36 @@ function renderHome() {
   get("hero-credit").hidden = !tour.heroPhoto || !tour.heroPhotoCredit;
 }
 
+function renderPerson(person) {
+  const item = document.createElement("li");
+  const name = document.createElement("strong");
+  name.textContent = person.name;
+  item.append(name);
+  if (person.role) {
+    const role = document.createElement("p");
+    role.textContent = person.role;
+    item.append(role);
+  }
+  if (person.phone) {
+    const phone = document.createElement("p");
+    phone.textContent = person.phone;
+    item.append(phone);
+  }
+  if (person.email) {
+    const email = document.createElement("p");
+    email.textContent = person.email;
+    item.append(email);
+  }
+  return item;
+}
+
 function renderCollaborators() {
   get("collaborator-intro").textContent = tour.collaboratorIntro;
   for (const collaborator of tour.collaborators) {
-    const item = document.createElement("li");
-    const name = document.createElement("strong");
-    name.textContent = collaborator.name;
-    item.append(name);
-    if (collaborator.role) {
-      const role = document.createElement("p");
-      role.textContent = collaborator.role;
-      item.append(role);
-    }
-    if (collaborator.phone) {
-      const phone = document.createElement("p");
-      phone.textContent = collaborator.phone;
-      item.append(phone);
-    }
-    if (collaborator.email) {
-      const email = document.createElement("p");
-      email.textContent = collaborator.email;
-      item.append(email);
-    }
-    get("collaborator-list").append(item);
+    get("collaborator-list").append(renderPerson(collaborator));
+  }
+  for (const contact of tour.contacts) {
+    get("contact-list").append(renderPerson(contact));
   }
 }
 

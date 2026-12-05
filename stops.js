@@ -12,6 +12,8 @@ const tour = {
       phone: "(208) 359-3063",
       email: "museum@rexburg.org",
     },
+  ],
+  contacts: [
     {
       name: "Bingham & Sons Appliances and Furniture",
       phone: "(208) 356-5851",
