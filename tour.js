@@ -37,12 +37,25 @@ function setPhoto(image, placeholder, source, alt) {
   placeholder.hidden = Boolean(source);
 }
 
+function setCredit(element, credit) {
+  element.replaceChildren();
+  element.hidden = !credit;
+  if (!credit) return;
+  if (/^https?:\/\//i.test(credit)) {
+    const link = document.createElement("a");
+    link.href = credit;
+    link.textContent = credit;
+    element.append("Credited to: ", link);
+    return;
+  }
+  element.textContent = credit;
+}
+
 function renderHome() {
   get("tour-location").textContent = tour.location;
   get("tour-about").textContent = tour.about;
   setPhoto(get("hero-image"), get("hero-placeholder"), tour.heroPhoto, tour.heroPhotoAlt);
-  get("hero-credit").textContent = tour.heroPhotoCredit;
-  get("hero-credit").hidden = !tour.heroPhoto || !tour.heroPhotoCredit;
+  setCredit(get("hero-credit"), tour.heroPhoto ? tour.heroPhotoCredit : "");
   const tourMap = get("tour-map");
   if (tourMap) tourMap.src = tourMapSrc();
 }

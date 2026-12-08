@@ -119,7 +119,8 @@ figure { margin: 0; }
 }
 .hero-photo { background: #edf2f5; }
 figure img { display: block; height: auto; }
-figcaption { margin-top: .375rem; color: var(--slate); font-size: .8125rem; }
+figcaption { margin-top: .375rem; color: var(--slate); font-size: .8125rem; overflow-wrap: anywhere; }
+figcaption a { color: var(--blue); }
 
 .button {
   display: inline-flex;

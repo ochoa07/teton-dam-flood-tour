@@ -1,9 +1,9 @@
 const tour = {
   location: "Downtown Rexburg, Idaho",
   about: "Follow the walking route to learn how the 1976 flood shaped Rexburg. Select a stop here or scan a QR code along the route.\n\nIdaho Transportation Department historical marker 345 commemorates the flood. It is not within walking distance of downtown, but you can visit it if you would like to see the sign.",
-  heroPhoto: "",
-  heroPhotoAlt: "",
-  heroPhotoCredit: "",
+  heroPhoto: "images/BrokenDam.webp",
+  heroPhotoAlt: "The Teton Dam breaking, with water pouring through a gap in the earth embankment",
+  heroPhotoCredit: "https://www.rexburg.org/o/arts/page/flood-history/",
   collaboratorIntro: "This walking tour is a project for the Museum of Rexburg.",
   collaborators: [
     {
