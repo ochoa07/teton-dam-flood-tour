@@ -90,8 +90,19 @@ p { margin: .625rem 0 0; }
 .home-intro h1 { font-size: clamp(2rem, 8vw, 3.5rem); }
 .home-intro > p:not(.label) { max-width: 35ch; }
 .about { margin-top: 1.875rem; scroll-margin-top: 1rem; }
+.tour-map { margin-top: 1.875rem; }
+.map {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  margin-top: .75rem;
+  border: 0;
+  border-radius: 10px;
+}
+.tour-map .map { height: 22rem; margin-top: 1rem; }
+#stop-place .location { margin-top: 0; }
 .story h2 { color: var(--navy); }
-.story p, #transcript-text, #tour-about { white-space: pre-line; }
+.story p, #tour-about { white-space: pre-line; }
 
 figure { margin: 0; }
 .hero-figure { margin-block: 1.375rem .25rem; }
@@ -213,17 +224,6 @@ figcaption { margin-top: .375rem; color: var(--slate); font-size: .8125rem; }
 .audio-title { margin: 0; color: var(--navy); font-weight: 700; }
 .audio-status { grid-column: 1 / -1; margin: 0; color: var(--navy); font-size: .875rem; }
 .audio-status:empty { margin-top: -.375rem; }
-
-summary {
-  display: block;
-  width: fit-content;
-  min-height: 2rem;
-  padding-block: .125rem;
-  color: var(--blue);
-  cursor: pointer;
-  text-decoration: underline;
-}
-summary::-webkit-details-marker { display: none; }
 
 .contacts { margin-top: 2.25rem; }
 .collaborators li { padding: 1rem; border: 1px solid var(--border); border-radius: 10px; }

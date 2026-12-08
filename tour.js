@@ -3,6 +3,32 @@ const stopName = (stop) => stop.name || "[Location name]";
 const stopUrl = (stop, playAll = false) =>
   `stop.html?id=${encodeURIComponent(stop.id)}${playAll ? "&play=all" : ""}`;
 
+function mapAddress(stop) {
+  return stop.mapAddress || stop.location;
+}
+
+function placeMapSrc(address) {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=17&output=embed`;
+}
+
+function tourMapSrc() {
+  const addresses = stops.map(mapAddress).filter(Boolean);
+  if (!addresses.length) return "";
+  if (addresses.length === 1) return placeMapSrc(addresses[0]);
+  const start = addresses[0];
+  const destination = addresses[addresses.length - 1];
+  const waypoints = addresses.slice(1, -1);
+  const daddr = waypoints.length ? `${waypoints.join(" to:")} to:${destination}` : destination;
+  const params = new URLSearchParams({
+    saddr: start,
+    daddr,
+    dirflg: "w",
+    hl: "en",
+    output: "embed",
+  });
+  return `https://maps.google.com/maps?${params}`;
+}
+
 function setPhoto(image, placeholder, source, alt) {
   if (source) image.src = source;
   else image.removeAttribute("src");
@@ -17,6 +43,8 @@ function renderHome() {
   setPhoto(get("hero-image"), get("hero-placeholder"), tour.heroPhoto, tour.heroPhotoAlt);
   get("hero-credit").textContent = tour.heroPhotoCredit;
   get("hero-credit").hidden = !tour.heroPhoto || !tour.heroPhotoCredit;
+  const tourMap = get("tour-map");
+  if (tourMap) tourMap.src = tourMapSrc();
 }
 
 function renderPerson(person) {
@@ -143,9 +171,8 @@ function initStopPage() {
     audio.load();
     updateAudioButton();
     audioStatus.textContent = "";
-    get("transcript").open = false;
 
-    for (const elementId of ["stop-number", "stop-figure", "oral-history", "story"]) {
+    for (const elementId of ["stop-number", "stop-place", "stop-figure", "oral-history", "story"]) {
       get(elementId).hidden = !currentStop;
     }
     get("stop-message").hidden = Boolean(currentStop);
@@ -159,11 +186,14 @@ function initStopPage() {
 
     if (currentStop) {
       get("stop-number").textContent = `Stop ${index + 1}`;
+      get("stop-location").textContent = currentStop.location || tour.location;
+      const stopMap = get("stop-map");
+      stopMap.title = `Map of ${stopName(currentStop)}`;
+      stopMap.src = placeMapSrc(mapAddress(currentStop));
       setPhoto(get("stop-photo"), get("photo-placeholder"), currentStop.photo, currentStop.photoAlt);
       get("photo-credit").textContent = currentStop.photoCredit || (currentStop.photo ? "" : "Photo credit");
       get("photo-credit").hidden = Boolean(currentStop.photo && !currentStop.photoCredit);
       get("stop-story").textContent = currentStop.story || "The story for this stop will be added here.";
-      get("transcript-text").textContent = currentStop.transcript || "The transcript for this stop will be added here.";
       if (currentStop.audio) {
         audio.src = currentStop.audio;
         if (autoplay && playAll) void playAudio();

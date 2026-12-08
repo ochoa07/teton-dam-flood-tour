@@ -28,6 +28,10 @@
         <p class="label" id="stop-number" hidden></p>
         <h1 id="stop-title" tabindex="-1">Tour stop</h1>
       </div>
+      <div id="stop-place" hidden>
+        <p class="location" id="stop-location"></p>
+        <iframe class="map" id="stop-map" title="Map of this stop" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
       <figure id="stop-figure" hidden>
         <div class="photo" id="photo-placeholder">Historical photo</div>
         <img id="stop-photo" hidden alt="">
@@ -39,10 +43,6 @@
         </button>
         <div>
           <p class="audio-title" id="audio-title">Play audio</p>
-          <details id="transcript">
-            <summary>Read transcript</summary>
-            <p id="transcript-text"></p>
-          </details>
         </div>
         <p class="audio-status" id="audio-status" role="status"></p>
         <audio id="stop-audio" preload="none" hidden></audio>
