@@ -30,7 +30,6 @@
       </div>
       <div id="stop-place" hidden>
         <p class="location" id="stop-location"></p>
-        <iframe class="map" id="stop-map" title="Map of this stop" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
       <figure id="stop-figure" hidden>
         <div class="photo" id="photo-placeholder">Historical photo</div>
@@ -43,10 +42,12 @@
         </button>
         <div>
           <p class="audio-title" id="audio-title">Play audio</p>
+          <button class="restart-button" type="button" id="restart-button">Replay</button>
         </div>
         <p class="audio-status" id="audio-status" role="status"></p>
         <audio id="stop-audio" preload="none" hidden></audio>
       </section>
+      <iframe class="map" id="stop-map" title="Map of this stop" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
       <section class="story" id="story" hidden>
         <h2>What happened here</h2>
         <p id="stop-story"></p>

@@ -123,6 +123,7 @@ function initStopPage() {
   const title = get("stop-title");
   const audio = get("stop-audio");
   const audioButton = get("audio-button");
+  const restartButton = get("restart-button");
   const audioStatus = get("audio-status");
   const nextLink = get("stop-link");
   const prevLink = get("prev-link");
@@ -139,7 +140,7 @@ function initStopPage() {
     get("audio-icon").textContent = playing ? "❚❚" : "▶";
   }
 
-  async function playAudio() {
+  async function playAudio({ fromStart = false } = {}) {
     const stop = currentStop;
     if (!stop?.audio) {
       audioStatus.textContent = "Audio will be available here soon.";
@@ -147,6 +148,10 @@ function initStopPage() {
     }
 
     audioStatus.textContent = "";
+    if (fromStart && audio.readyState >= 1 && audio.currentTime > 0) {
+      audio.currentTime = 0;
+      await new Promise((resolve) => audio.addEventListener("seeked", resolve, { once: true }));
+    }
     try {
       await audio.play();
     } catch (error) {
@@ -157,7 +162,7 @@ function initStopPage() {
     }
   }
 
-  function renderStop({ autoplay = false, focus = false } = {}) {
+  function renderStop({ focus = false } = {}) {
     const params = new URLSearchParams(location.search);
     const id = params.get("id");
     const index = id === null ? 0 : stops.findIndex((stop) => stop.id === id);
@@ -172,7 +177,7 @@ function initStopPage() {
     updateAudioButton();
     audioStatus.textContent = "";
 
-    for (const elementId of ["stop-number", "stop-place", "stop-figure", "oral-history", "story"]) {
+    for (const elementId of ["stop-number", "stop-place", "stop-figure", "oral-history", "stop-map", "story"]) {
       get(elementId).hidden = !currentStop;
     }
     get("stop-message").hidden = Boolean(currentStop);
@@ -194,10 +199,8 @@ function initStopPage() {
       get("photo-credit").textContent = currentStop.photoCredit || (currentStop.photo ? "" : "Photo credit");
       get("photo-credit").hidden = Boolean(currentStop.photo && !currentStop.photoCredit);
       get("stop-story").textContent = currentStop.story || "The story for this stop will be added here.";
-      if (currentStop.audio) {
-        audio.src = currentStop.audio;
-        if (autoplay && playAll) void playAudio();
-      }
+      restartButton.hidden = !currentStop.audio;
+      if (currentStop.audio) audio.src = currentStop.audio;
     }
 
     if (focus) {
@@ -214,7 +217,7 @@ function initStopPage() {
       location.assign(url);
       return;
     }
-    renderStop({ autoplay: true, focus: true });
+    renderStop({ focus: true });
   }
 
   function isPlainClick(event) {
@@ -225,6 +228,9 @@ function initStopPage() {
   audioButton.addEventListener("click", () => {
     if (audio.paused) void playAudio();
     else audio.pause();
+  });
+  restartButton.addEventListener("click", () => {
+    void playAudio({ fromStart: true });
   });
   audio.addEventListener("play", updateAudioButton);
   audio.addEventListener("pause", updateAudioButton);
@@ -244,7 +250,7 @@ function initStopPage() {
     followTour(previousStop);
   });
   window.addEventListener("popstate", () => renderStop({ focus: true }));
-  renderStop({ autoplay: true });
+  renderStop();
 }
 
 for (const link of document.querySelectorAll("[data-play-all]")) {

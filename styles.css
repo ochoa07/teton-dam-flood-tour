@@ -96,10 +96,11 @@ p { margin: .625rem 0 0; }
   width: 100%;
   height: 18rem;
   margin-top: .75rem;
-  border: 0;
+  border: 3px solid var(--navy);
   border-radius: 10px;
 }
 .tour-map .map { height: 22rem; margin-top: 1rem; }
+#stop-map { margin-top: 0; }
 #stop-place .location { margin-top: 0; }
 .story h2 { color: var(--navy); }
 .story p, #tour-about { white-space: pre-line; }
@@ -222,6 +223,22 @@ figcaption { margin-top: .375rem; color: var(--slate); font-size: .8125rem; }
 }
 .audio-button:hover { background: var(--navy); }
 .audio-title { margin: 0; color: var(--navy); font-weight: 700; }
+.restart-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .125rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.restart-button:hover { color: var(--navy); }
 .audio-status { grid-column: 1 / -1; margin: 0; color: var(--navy); font-size: .875rem; }
 .audio-status:empty { margin-top: -.375rem; }
 

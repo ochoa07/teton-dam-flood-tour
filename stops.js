@@ -45,7 +45,7 @@ const stops = [
     photo: "",
     photoAlt: "",
     photoCredit: "",
-    audio: "",
+    audio: "audio/Rexburg museum.mp3",
   },
   {
     id: "2",
@@ -56,7 +56,7 @@ const stops = [
     photo: "",
     photoAlt: "",
     photoCredit: "",
-    audio: "",
+    audio: "audio/Bingham and Sons.mp3",
   },
   {
     id: "3",
@@ -78,7 +78,7 @@ const stops = [
     photo: "",
     photoAlt: "",
     photoCredit: "",
-    audio: "",
+    audio: "audio/Courthouse.mp3",
   },
   {
     id: "5",
