@@ -31,6 +31,10 @@ const tour = {
       phone: "(208) 359-3020",
       email: "arts@rexburg.org",
     },
+    {
+      name: "",
+      email: "",
+    },
   ],
 };
 
@@ -42,9 +46,9 @@ const stops = [
     location: "35 N 1st E, Rexburg, ID 83440 (inside City Hall)",
     mapAddress: "35 N 1st E, Rexburg, ID 83440",
     story: "The Museum of Rexburg is inside City Hall. Its collection includes artifacts from Rexburg and the surrounding area, plus an exhibit on the Teton Dam and what happened after it collapsed on June 5, 1976.\n\nThe Rexburg Tabernacle was heavily damaged in the flood and needed major repairs. In 1981 the museum opened in the Tabernacle basement. The Tabernacle is being renovated again, so the museum has moved here, to 35 N 1st E.\n\nJust Add Water is the museum’s commemorative flood exhibit for the 50th anniversary. It tells how water has shaped the Upper Snake River Valley and how the 1976 flood affected people here. The exhibit is also a tribute to a community that rebuilt together, and an invitation to serve Rexburg today.",
-    photo: "",
-    photoAlt: "",
-    photoCredit: "",
+    photo: "images/rexburg-museum.jpg",
+    photoAlt: "People and cars on a hill overlooking a flooded street",
+    photoCredit: "Source: BYU–Idaho Special Collections and Archives, Images Then and Now exhibit",
     audio: "audio/Rexburg museum.mp3",
   },
   {
@@ -75,9 +79,9 @@ const stops = [
     location: "East Main Street and Second East",
     mapAddress: "159 East Main Street, Rexburg, ID",
     story: "The courthouse is at 159 East Main Street, completed in 1920. It served as the center of Madison County government, courts, and public records. The building is listed on the National Register of Historic Places for its Beaux-Arts design and its importance to local government.\n\nIt represents more than another damaged building. County government, courts, records, and public services were based here while Rexburg dealt with evacuation, destruction, and rebuilding. Its survival connects today’s city with the Rexburg that stood before the flood.",
-    photo: "",
-    photoAlt: "",
-    photoCredit: "",
+    photo: "images/madison-courthouse.jpg",
+    photoAlt: "Flood debris piled in front of Johnson Drug and neighboring storefronts",
+    photoCredit: "Source: BYU–Idaho Special Collections and Archives, Images Then and Now exhibit",
     audio: "audio/Courthouse.mp3",
   },
   {
@@ -86,9 +90,9 @@ const stops = [
     location: "51 N. Center Street",
     mapAddress: "51 N Center Street, Rexburg, ID",
     story: "Built in 1911 and dedicated in 1912, the Rexburg Tabernacle was a larger gathering place for members of The Church of Jesus Christ of Latter-day Saints. It has also hosted many community events.\n\nWhen the Teton Dam broke in 1976, the building was severely flooded. In 1977 it was sold to the City of Rexburg, and the community restored it. The flood museum exhibit used to be located here. The Tabernacle sits just north of Main Street and remains a historic civic landmark. A historical marker on North Center Street is said to be on this site.",
-    photo: "",
-    photoAlt: "",
-    photoCredit: "",
+    photo: "images/rexburg-tabernacle.jpg",
+    photoAlt: "People standing near flood debris outside the Anderson Portraits storefront",
+    photoCredit: "Source: BYU–Idaho Special Collections and Archives, Images Then and Now exhibit",
     audio: "audio/Tabernacle.mp3",
   },
 ];

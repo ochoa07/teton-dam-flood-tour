@@ -14,7 +14,9 @@
   <header class="site-bar">
     <div class="wrap header">
       <div class="brand-lockup">
-        <a class="logo-link" href="index.html"><img id="logo" src="images/floodlogo.webp" alt="Home"></a>
+        <a class="logo-link" href="index.html">
+          <img id="logo" src="images/floodlogo.webp" alt="Home">
+        </a>
         <a class="brand" href="index.html">Flood History Tour</a>
       </div>
       <nav aria-label="Main navigation">
@@ -22,6 +24,7 @@
       </nav>
     </div>
   </header>
+
   <main class="wrap page" id="main">
     <section class="home-intro">
       <p class="label" id="tour-location"></p>
@@ -30,20 +33,45 @@
       <figure class="hero-figure">
         <div class="photo hero-photo" id="hero-placeholder">Tour image</div>
         <img id="hero-image" hidden alt="">
-        <figcaption id="hero-credit" hidden></figcaption>
+        <figcaption id="hero-credit" hidden>
+          Photo source:
+          <a href="https://www.rexburg.org/o/arts/page/flood-history/">
+            Rexburg Cultural Arts, “History of the Teton Dam Flood”
+          </a>
+        </figcaption>
       </figure>
-      <a class="button wide" data-play-all href="stop.html?id=1&amp;play=all">Play all <span aria-hidden="true">→</span></a>
-      <a class="select-stop" href="stops.html">Select a stop <span aria-hidden="true">→</span></a>
+      <a class="button wide" data-play-all href="stop.html?id=1&amp;play=all">
+        Play all <span aria-hidden="true">→</span>
+      </a>
+      <a class="select-stop" href="stops.html">
+        Select a stop <span aria-hidden="true">→</span>
+      </a>
     </section>
+
+    <section class="about" aria-labelledby="stop-preview-title">
+      <h2 id="stop-preview-title">Explore the stops</h2>
+      <p class="location" id="stop-count"></p>
+      <ol class="stops" id="stop-list"></ol>
+    </section>
+
     <section class="tour-map">
       <h2>Tour map</h2>
-      <iframe class="map" id="tour-map" title="Map of all tour stops" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <iframe
+        class="map"
+        id="tour-map"
+        title="Map of all tour stops"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
     </section>
+
     <section class="about" id="about">
       <h2>About the tour</h2>
       <p id="tour-about"></p>
     </section>
   </main>
+
   <footer class="site-bar">
     <nav class="wrap footer" aria-label="Footer">
       <a href="index.html#about">About the tour</a>

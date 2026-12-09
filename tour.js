@@ -55,7 +55,7 @@ function renderHome() {
   get("tour-location").textContent = tour.location;
   get("tour-about").textContent = tour.about;
   setPhoto(get("hero-image"), get("hero-placeholder"), tour.heroPhoto, tour.heroPhotoAlt);
-  setCredit(get("hero-credit"), tour.heroPhoto ? tour.heroPhotoCredit : "");
+  get("hero-credit").hidden = !tour.heroPhoto;
   const tourMap = get("tour-map");
   if (tourMap) tourMap.src = tourMapSrc();
 }
@@ -94,6 +94,9 @@ function renderCollaborators() {
 }
 
 function renderStops() {
+  const list = get("stop-list");
+  if (!list) return;
+
   const count = stops.length;
   get("stop-count").textContent = `${count} ${count === 1 ? "stop" : "stops"} · ${tour.location}`;
 
@@ -128,7 +131,7 @@ function renderStops() {
     arrow.setAttribute("aria-hidden", "true");
     link.append(picture, text, arrow);
     item.append(link);
-    get("stop-list").append(item);
+    list.append(item);
   });
 }
 
@@ -242,9 +245,11 @@ function initStopPage() {
     if (audio.paused) void playAudio();
     else audio.pause();
   });
+
   restartButton.addEventListener("click", () => {
     void playAudio({ fromStart: true });
   });
+
   audio.addEventListener("play", updateAudioButton);
   audio.addEventListener("pause", updateAudioButton);
   audio.addEventListener("ended", () => {
@@ -252,16 +257,19 @@ function initStopPage() {
     if (playAll && nextStop) followTour(nextStop);
     else if (playAll) audioStatus.textContent = "You’ve reached the end of the tour.";
   });
+
   nextLink.addEventListener("click", (event) => {
     if (!playAll || !nextStop || !isPlainClick(event)) return;
     event.preventDefault();
     followTour(nextStop);
   });
+
   prevLink.addEventListener("click", (event) => {
     if (!playAll || !previousStop || !isPlainClick(event)) return;
     event.preventDefault();
     followTour(previousStop);
   });
+
   window.addEventListener("popstate", () => renderStop({ focus: true }));
   renderStop();
 }
@@ -271,8 +279,17 @@ for (const link of document.querySelectorAll("[data-play-all]")) {
 }
 
 switch (document.body.dataset.view) {
-  case "home": renderHome(); break;
-  case "list": renderStops(); break;
-  case "stop": initStopPage(); break;
-  case "collaborators": renderCollaborators(); break;
+  case "home":
+    renderHome();
+    renderStops();
+    break;
+  case "list":
+    renderStops();
+    break;
+  case "stop":
+    initStopPage();
+    break;
+  case "collaborators":
+    renderCollaborators();
+    break;
 }
