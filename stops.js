@@ -32,8 +32,8 @@ const tour = {
       email: "arts@rexburg.org",
     },
     {
-      name: "",
-      email: "",
+      name: "Adam Luke",
+      email: "lukea@byui.edu",
     },
   ],
 };
